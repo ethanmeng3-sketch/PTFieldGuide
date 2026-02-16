@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The PT Student's Field Guide to Neuro Degenerative Diseases</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0f11;
+  --bg-card: #16181c;
+  --bg-cheat: #1a1d24;
+  --text: #e2e0dc;
+  --text-muted: #8a8780;
+  --text-dim: #5a5852;
+  --accent: #e8a44a;
+  --accent-glow: rgba(232,164,74,0.15);
+  --accent2: #4a9e8a;
+  --accent3: #c45c5c;
+  --accent4: #6b8fd4;
+  --accent5: #b07cc3;
+  --border: #2a2d33;
+  --border-light: #353840;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Source Sans 3', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --story-bg: rgba(176,124,195,0.08);
+  --story-border: rgba(176,124,195,0.25);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body { font-family:var(--font-body); background:var(--bg); color:var(--text); line-height:1.7; -webkit-font-smoothing:antialiased; }
+
+.sidebar { position:fixed; top:0; left:0; width:280px; height:100vh; background:#111214; border-right:1px solid var(--border); overflow-y:auto; z-index:100; padding:2rem 0; transition:transform 0.3s ease; }
+.sidebar-header { padding:0 1.5rem 1.5rem; border-bottom:1px solid var(--border); margin-bottom:1rem; }
+.sidebar-header h2 { font-family:var(--font-display); font-size:1.1rem; color:var(--accent); font-weight:700; }
+.sidebar-header p { font-size:0.75rem; color:var(--text-dim); margin-top:0.25rem; }
+.nav-section { padding:0.5rem 0; }
+.nav-section-title { font-size:0.65rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-dim); padding:0.75rem 1.5rem 0.4rem; font-weight:600; }
+.nav-link { display:block; padding:0.45rem 1.5rem; color:var(--text-muted); text-decoration:none; font-size:0.85rem; transition:all 0.2s; border-left:2px solid transparent; }
+.nav-link:hover { color:var(--text); background:rgba(232,164,74,0.05); border-left-color:var(--accent); }
+.nav-link .nn { font-size:0.72rem; color:var(--text-dim); font-style:italic; display:block; margin-top:-2px; }
+.mobile-nav-toggle { display:none; position:fixed; top:1rem; left:1rem; z-index:200; background:var(--bg-card); border:1px solid var(--border); color:var(--accent); width:44px; height:44px; border-radius:8px; font-size:1.3rem; cursor:pointer; align-items:center; justify-content:center; }
+
+.main { margin-left:280px; max-width:840px; padding:3rem 3rem 6rem; }
+
+.hero { padding:4rem 0 3rem; border-bottom:1px solid var(--border); margin-bottom:3rem; }
+.hero h1 { font-family:var(--font-display); font-size:3rem; font-weight:900; color:var(--text); line-height:1.15; margin-bottom:0.5rem; }
+.hero h1 span { color:var(--accent); }
+.hero .subtitle { font-size:1.15rem; color:var(--text-muted); font-weight:300; margin-bottom:2rem; }
+.hero .byline { font-size:0.85rem; color:var(--text-dim); font-style:italic; }
+
+.intro { padding:2rem 0 3rem; border-bottom:1px solid var(--border); margin-bottom:3rem; }
+.intro h2 { font-family:var(--font-display); font-size:1.6rem; color:var(--accent); margin-bottom:1.25rem; }
+.intro p { margin-bottom:1rem; font-size:1.02rem; }
+.share-note { background:var(--accent-glow); border-left:3px solid var(--accent); padding:1rem 1.25rem; margin-top:1.5rem; border-radius:0 6px 6px 0; font-size:0.95rem; }
+
+.condition-section { padding:3rem 0; border-bottom:1px solid var(--border); }
+.section-number { font-family:var(--font-mono); font-size:0.75rem; color:var(--text-dim); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.5rem; }
+.condition-title { font-family:var(--font-display); font-size:2.2rem; font-weight:900; color:var(--text); margin-bottom:0.15rem; }
+.condition-nickname { font-family:var(--font-display); font-size:1.3rem; font-style:italic; color:var(--accent); margin-bottom:0.5rem; }
+.condition-cast { font-size:0.85rem; color:var(--accent5); margin-bottom:2rem; font-weight:600; }
+
+/* STORY BOX - the outrageous narrative */
+.story-box { background:var(--story-bg); border:1px solid var(--story-border); border-radius:8px; padding:1.5rem 1.75rem; margin-bottom:2rem; }
+.story-box .label { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--accent5); margin-bottom:0.6rem; }
+.story-box p { font-size:0.97rem; color:var(--text); line-height:1.8; margin-bottom:0.75rem; }
+.story-box p:last-child { margin-bottom:0; }
+
+.cheat-sheet { background:var(--bg-cheat); border:1px solid var(--border-light); border-radius:8px; padding:1.75rem 2rem; margin-bottom:2.5rem; position:relative; overflow:hidden; }
+.cheat-sheet::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background:var(--accent); border-radius:4px 0 0 4px; }
+.cheat-sheet-label { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.15em; color:var(--accent); margin-bottom:0.75rem; }
+.cheat-sheet p { font-size:1rem; line-height:1.8; }
+
+.subsection { margin-bottom:2rem; }
+.subsection h3 { font-family:var(--font-display); font-size:1.25rem; color:var(--text); margin-bottom:0.75rem; padding-bottom:0.4rem; border-bottom:1px solid var(--border); }
+.subsection h4 { font-size:0.95rem; font-weight:700; color:var(--accent); margin-bottom:0.5rem; margin-top:1.25rem; }
+.subsection p { margin-bottom:0.85rem; font-size:0.97rem; }
+.subsection ul { padding-left:1.25rem; margin-bottom:1rem; }
+.subsection li { margin-bottom:0.4rem; font-size:0.95rem; }
+.subsection li::marker { color:var(--accent); }
+
+.metaphor-box { background:rgba(74,158,138,0.08); border:1px solid rgba(74,158,138,0.2); border-radius:8px; padding:1.25rem 1.5rem; margin-bottom:2rem; }
+.metaphor-box .label { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--accent2); margin-bottom:0.5rem; }
+.metaphor-box p { font-size:0.95rem; line-height:1.75; }
+
+.comparison-table { width:100%; border-collapse:collapse; margin:1.5rem 0; font-size:0.88rem; }
+.comparison-table th { text-align:left; padding:0.7rem 1rem; background:var(--bg-card); color:var(--accent); font-weight:600; border-bottom:2px solid var(--accent); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; }
+.comparison-table td { padding:0.6rem 1rem; border-bottom:1px solid var(--border); vertical-align:top; }
+.comparison-table tr:hover td { background:rgba(232,164,74,0.03); }
+
+.clinical-pearl { background:rgba(196,92,92,0.08); border:1px solid rgba(196,92,92,0.2); border-radius:8px; padding:1rem 1.25rem; margin:1.25rem 0; }
+.clinical-pearl .label { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--accent3); margin-bottom:0.4rem; }
+.clinical-pearl p { font-size:0.92rem; }
+
+.exam-tip { background:rgba(107,143,212,0.08); border:1px solid rgba(107,143,212,0.2); border-radius:8px; padding:1rem 1.25rem; margin:1.25rem 0; }
+.exam-tip .label { font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--accent4); margin-bottom:0.4rem; }
+.exam-tip p { font-size:0.92rem; }
+
+.stage-grid { display:grid; grid-template-columns:1fr; gap:1rem; margin:1.25rem 0; }
+.stage-card { background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:1.25rem 1.5rem; }
+.stage-card .stage-label { font-family:var(--font-mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-bottom:0.5rem; }
+.stage-card p, .stage-card ul { font-size:0.92rem; }
+
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .mobile-nav-toggle { display:flex; }
+  .main { margin-left:0; padding:2rem 1.5rem 4rem; }
+  .hero h1 { font-size:2.2rem; }
+  .condition-title { font-size:1.7rem; }
+}
+@media (max-width:600px) {
+  .main { padding:1.5rem 1rem 3rem; }
+  .hero h1 { font-size:1.8rem; }
+  .cheat-sheet { padding:1.25rem 1.25rem 1.25rem 1.5rem; }
+  .comparison-table { font-size:0.8rem; }
+  .comparison-table th, .comparison-table td { padding:0.5rem 0.6rem; }
+}
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+</style>
+</head>
+<body>
+
+<button class="mobile-nav-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle navigation">☰</button>
+
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <h2>The PT Student's Field Guide</h2>
+    <p>Neuro Degenerative Diseases</p>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Start Here</div>
+    <a href="#intro" class="nav-link">How to Use This Guide</a>
+    <a href="#cast" class="nav-link">Meet the Cast</a>
+    <a href="#common-themes" class="nav-link">Common Themes</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">The Conditions</div>
+    <a href="#als" class="nav-link">ALS<span class="nn">The Brushfire — ft. Lou Gehrig</span></a>
+    <a href="#gbs" class="nav-link">GBS / AIDP<span class="nn">The Ambush — ft. Markus Babbel</span></a>
+    <a href="#als-vs-gbs" class="nav-link">ALS vs GBS Comparison</a>
+    <a href="#dementia" class="nav-link">Dementia & Delirium<span class="nn">Robert Moses vs. The Blackout</span></a>
+    <a href="#alzheimers" class="nav-link">Alzheimer's<span class="nn">The Titanic — ft. Pat Summitt</span></a>
+    <a href="#other-dementias" class="nav-link">Vascular, Lewy Body, FTD</a>
+    <a href="#parkinsons" class="nav-link">Parkinson's Disease<span class="nn">The Power Plant — ft. Michael J. Fox</span></a>
+    <a href="#huntingtons" class="nav-link">Huntington's Disease<span class="nn">The Broken Brake — ft. Woody Guthrie</span></a>
+    <a href="#ms" class="nav-link">Multiple Sclerosis<span class="nn">The Eras Tour — ft. Taylor Swift</span></a>
+    <a href="#down-syndrome" class="nav-link">Down Syndrome<span class="nn">The Kayak at Jordan Lake</span></a>
+    <a href="#dmd" class="nav-link">Muscular Dystrophy<span class="nn">The Sandcastle — ft. Ethan & Dan</span></a>
+    <a href="#sma" class="nav-link">SMA & Other Dystrophies<span class="nn">The Factory Recall</span></a>
+    <a href="#sensory" class="nav-link">Sensory Processing<span class="nn">The DJ Booth</span></a>
+    <a href="#dcd" class="nav-link">DCD<span class="nn">The Autocorrect</span></a>
+    <a href="#aac" class="nav-link">AAC & Assistive Tech</a>
+    <a href="#cns-infections" class="nav-link">CNS Infections<span class="nn">Home Alone, But Kevin Lost</span></a>
+    <a href="#cns-tumors" class="nav-link">CNS Tumors<span class="nn">The Roadblock</span></a>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <h1>The PT Student's Field Guide to <span>Neuro Degenerative Diseases</span></h1>
+  <p class="subtitle">A study companion built for humans who learn like humans.</p>
+  <p class="byline">Assembled from Ethan's UNC DPT course notes and K Mac and Vicki Mercer's objectives & curriculum.<br>Circled back on after he graduated, moved on, got clarity on what would've helped him, and learned how to code using Claude AI and good vibes.<br>Featuring Lou Gehrig, Michael J. Fox, Pat Summitt, Taylor Swift, Dr. K, Ethan, Dan, and one very confusing kayak.</p>
+</div>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+  <h2>Hey Dan</h2>
+  <p>I needed a lot of extra structure to get through neuro. The material is dense, the lectures can seem disorganized, and the volume of conditions and objectives can feel like drowning. I know you're in a similar situation, so I built this to help you out.</p>
+  <p>Here's what I've learned after actually practicing as a PT: a lot of neuro is just <strong>recognizing patterns</strong>, <strong>educating patients</strong> on what's happening to them and how it affects their life, and then <strong>caring about them enough</strong> to help them get what they need — whether that's to heal, or to live a good and meaningful life despite what's happened to them. And you can't change someone's pattern or give them what they need without listening to their story, seeing how they're affected, and caring enough to do something about it.</p>
+  <p>Every condition in this guide gets a character, a story, and a metaphor — because your brain doesn't remember bullet lists. It remembers people and images. When you're staring at an exam question about Parkinson's, you won't be scanning a mental list. You'll see Michael J. Fox's twitching pinky finger on set. And every clinical detail will come with it.</p>
+  <p>I've listened to enough patient stories to know that these will help. And I don't want the characters in these stories to be disrespected — I want them <strong>honored</strong>. Many of these people dedicated their lives to raising awareness of their conditions. Their stories are here so that we can learn from them, and so that learning helps us help others who are going through the same thing. That's how you honor someone's suffering — you let it teach you how to take better care of the next person.</p>
+  <p>If I was a gambling man, here are the bets I'd look for. This guide and the recommendations in it are just the safest odds with the highest ROI. So here's the best bets all in one parlay. You can tail it or make it better for you if you want.</p>
+  <p>And just as I am firmly committed to never saying no to free money, I will never say no to helping people I care about.</p>
+  <p>I care about you. Hope this helps.</p>
+  <p style="margin-top: 0.5rem; color: var(--text-dim); font-style: italic;">— Your friend and future coworker, Ethan</p>
+  <div class="share-note">
+    <strong>Share this with anyone it would help.</strong> Send them the link. Knowledge that helps people become better clinicians should move freely.
+  </div>
+</div>
+
+<!-- CAST -->
+<div class="condition-section" id="cast">
+  <div class="section-number">The Playbill</div>
+  <div class="condition-title">Meet the Cast</div>
+  <div class="condition-nickname">The characters who carry the science</div>
+  <div class="subsection">
+    <table class="comparison-table">
+      <tr><th>Condition</th><th>Nickname</th><th>Starring</th></tr>
+      <tr><td>ALS</td><td>The Brushfire</td><td>Lou Gehrig & Dr. K as the fire chief</td></tr>
+      <tr><td>GBS</td><td>The Ambush</td><td>Markus Babbel & Dr. K as the physio</td></tr>
+      <tr><td>Dementia vs Delirium</td><td>The Demolition vs The Blackout</td><td>Robert Moses vs the 2003 NYC Blackout</td></tr>
+      <tr><td>Alzheimer's</td><td>The Titanic</td><td>Pat Summitt as the captain</td></tr>
+      <tr><td>Parkinson's</td><td>The Power Plant</td><td>Michael J. Fox & Dr. K as the grid operator</td></tr>
+      <tr><td>Huntington's</td><td>The Broken Brake</td><td>Woody Guthrie at the wheel</td></tr>
+      <tr><td>MS</td><td>The Eras Tour</td><td>Taylor Swift & Dr. K as the sound engineer</td></tr>
+      <tr><td>Down Syndrome</td><td>The Kayak at Jordan Lake</td><td>Ethan, Dan, Keri & Dr. K as the genetic recombination event</td></tr>
+      <tr><td>DMD</td><td>The Sandcastle</td><td>Ethan & Dan on Wrightsville Beach</td></tr>
+      <tr><td>SMA</td><td>The Factory Recall</td><td>Dr. K as the quality inspector</td></tr>
+      <tr><td>Sensory Processing</td><td>The DJ Booth</td><td>Dr. K as the sound engineer</td></tr>
+      <tr><td>DCD</td><td>The Autocorrect</td><td>Every student's phone, betraying them in clinic</td></tr>
+      <tr><td>CNS Infections</td><td>Home Alone, But Kevin Lost</td><td>Dr. K as Kevin's dad, arriving too late</td></tr>
+      <tr><td>CNS Tumors</td><td>The Roadblock</td><td>Dr. K as the military strategist</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- COMMON THEMES -->
+<!-- ============================================================ -->
+<div class="condition-section" id="common-themes">
+  <div class="section-number">Section 1.1</div>
+  <div class="condition-title">Common Themes in Degenerative Disease</div>
+  <div class="condition-nickname">The Family Resemblance</div>
+
+  <div class="story-box">
+    <div class="label">The Story</div>
+    <p>Dr. K stands at the front of the room on day one and says: "Before I teach you any of these diseases individually, I need you to understand that they're all cousins at the same family reunion. They all showed up wearing different outfits, but if you look closely, they all have the same nose." That nose is <strong>protein gone wrong</strong>. Tangles, plaques, Lewy bodies, demyelination — different names for the same family trait: something misfolds, accumulates, inflames, and kills. Once you see the family resemblance, you stop memorizing diseases and start <em>recognizing patterns</em>.</p>
+  </div>
+
+  <div class="cheat-sheet">
+    <div class="cheat-sheet-label">Cheat Sheet</div>
+    <p>Degenerative diseases share a common playbook: <strong>abnormal protein → inflammation → cell death → progressive loss of function</strong>. The brain compensates through neuroplasticity, but damage eventually outpaces repair. Causes are usually a cocktail of genetics, environment, autoimmune factors, and aging. Your first clinical question is always: <strong>UMN or LMN?</strong> That sorts your exam findings, interventions, and precautions. Your framework is the <strong>Dal Bello-Haas model</strong>: what came before → where are they now → what's coming next.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>The Dal Bello-Haas Model — Your Clinical GPS</h3>
+    <p><strong>What came before?</strong> History, early disease experience, relationships strained or bridges burned. The early stage of neurological disease causes tremendous personal hardship.</p>
+    <p><strong>Where are they now?</strong> Current phase, treatments (pharmacologic, surgical, experimental), personal and family priorities, support system.</p>
+    <p><strong>What's coming?</strong> Anticipated progression. Is your focus restorative (building back), preventative (slowing decline), or compensatory (adapting to loss)?</p>
+  </div>
+
+  <div class="subsection">
+    <h3>UMN vs. LMN — The Sorting Hat</h3>
+    <p><strong>UMN:</strong> Parkinson's, MS, dementias, ALS (also LMN). <strong>LMN:</strong> Post-polio, GBS, ALS (also UMN).</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ALS -->
+<!-- ============================================================ -->
+<div class="condition-section" id="als">
+  <div class="section-number">Section 1 — Degenerative Diseases</div>
+  <div class="condition-title">ALS</div>
+  <div class="condition-nickname">"The Brushfire"</div>
+  <div class="condition-cast">Starring Lou Gehrig · Dr. K as the fire chief</div>
+
+  <div class="story-box">
+    <div class="label">The Story</div>
+    <p>July 4, 1939. Yankee Stadium. Lou Gehrig — the Iron Horse, 2,130 consecutive games, the most durable player in baseball history — stands at a microphone and tells 61,000 people he considers himself the luckiest man on the face of the earth. He already knows the brushfire is burning. His hands can't grip a bat anymore. His legs are failing. But his mind is crystal clear, his eyes still work, and his voice carries across the stadium. That's ALS in one image: the fire burns the wiring but spares the house.</p>
+    <p>Dr. K plays the fire chief in this story. He's standing at the perimeter of the blaze, pointing at the map: "It started here — one hand, one foot. See how it's spreading? We can't stop it. But we can do a controlled burn to slow it, we can evacuate structures that haven't been hit yet, and we can make damn sure this family has a plan for every phase of this fire." That's your job. Every stage. Every conversation. Every piece of equipment discussed before it's needed.</p>
+  </div>
+
+  <div class="cheat-sheet">
+    <div class="cheat-sheet-label">Cheat Sheet</div>
+    <p>ALS is a brushfire burning through the motor neuron network. It starts in one spot and spreads relentlessly until nearly every voluntary motor neuron — upper and lower — is consumed. The fire burns the wiring but largely spares the house: sensation stays intact, cognition is preserved in ~50%, and the eyes keep moving. You'll see mixed UMN signs (spasticity, hyperreflexia, Babinski) and LMN signs (weakness, atrophy, fasciculations, cramping). Bulbar symptoms — dysphagia, dysarthria — signal the fire has reached the control tower. Treatment is a controlled burn: moderate-intensity exercise (60–70% 1RM, 40–60% HRR, ≤3 days/week), aggressive contracture prevention, respiratory monitoring, and energy conservation. Median survival 3–4 years. Eval them at every stage. Plan ahead, not behind.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Pathophysiology</h3>
+    <p>Exact cause usually unknown. Familial ALS (small %): SOD1 gene mutations → free radical damage. Other accelerants: glutamate excitotoxicity, autoimmune responses, environmental toxins (heavy metals), microglial activation → proinflammatory cytokines. Multiple genes affected. As understanding improves, targeted therapies can slow the degeneration.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>What You'll See — Staging</h3>
+    <div class="stage-grid">
+      <div class="stage-card"><div class="stage-label">Early Stage</div><p>Focal weakness, spasticity, cramping, fasciculations — usually still in the initially affected body part. Ambulatory. "My hand doesn't work right." "I keep tripping."</p></div>
+      <div class="stage-card"><div class="stage-label">Middle Stage</div><p>Weakness and atrophy spread. Some muscles completely inactive. Contractures forming. Walking difficult. Bulbar symptoms: dysphagia, dysarthria, dyspnea. Pseudobulbar affect (uncontrollable laughing/crying) in 25–50%. May be ambulatory with AD, start wheelchair conversations.</p></div>
+      <div class="stage-card"><div class="stage-label">Late Stage</div><p>Most voluntary muscles inactive. Non-ambulatory. Power wheelchair. Feeding tubes. Ventilators.</p></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Key Clinical Details</h3>
+    <ul>
+      <li>Rapidly progressive — only 50% survive 3–4 years after onset</li>
+      <li>Affects one extremity first → spreads to whole body and respiratory musculature</li>
+      <li>Progression: distal → proximal, antigravity muscles (extensors)</li>
+      <li>Initial limb → bulbar is most common pattern</li>
+      <li>Bulbar comes faster if weakness started in UEs</li>
+      <li>Preserved: sensation, extraocular control, bowel/bladder</li>
+      <li>Cognition fully preserved in only ~50%</li>
+      <li>Pseudobulbar affect in 25–50% — don't mistake for psychiatric disorder</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <h3>Precautions</h3>
+    <ul>
+      <li><strong>Overfatigue & muscle breakdown</strong> — shrinking motor neuron pool; overwork = accelerated decline</li>
+      <li><strong>Respiratory monitoring</strong> — SpO2, ventilator considerations. #1 cause of death.</li>
+      <li><strong>Contracture prevention</strong></li>
+      <li><strong>Pseudobulbar affect awareness</strong></li>
+      <li><strong>Medication awareness</strong></li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <h3>Exercise — The Controlled Burn</h3>
+    <ul>
+      <li>Resistance: 60–70% 1RM, moderate intensity</li>
+      <li>Aerobic: 40–60% HRR or RPE 12–13 (Borg 6–20)</li>
+      <li>≤ 3 days/week, 60-minute sessions</li>
+      <li>Prevent overfatigue. Adequate rest breaks.</li>
+      <li>May slow degeneration, decrease spasticity, minimize fatigue, improve cardiopulmonary function</li>
+      <li>No adverse effects in research at moderate intensity</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <h3>Interventions by Stage</h3>
+    <p><strong>Early:</strong> Maintain strength/endurance. Educate energy conservation. Begin contracture prevention.</p>
+    <p><strong>Middle:</strong> Transfer training (lateral/slide board, STS with RW, stand pivot, squat pivot). Dynamic sitting balance. Isometrics. PROM. MotoMed. Manual therapy/stretching. Gait training. Caregiver education.</p>
+    <p><strong>Late:</strong> Positioning. PROM. Power wheelchair. Respiratory management. Comfort. Dignity.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Equipment — Plan Ahead, Not Behind</h3>
+    <p><strong>Early:</strong> Minimal. <strong>Middle:</strong> AD (walker), start wheelchair discussion, home/car mods, splints/orthoses, speech/respiratory equipment. <strong>Late:</strong> Power WC, feeding tube, ventilator, augmented speech tech.</p>
+    <div class="clinical-pearl"><div class="label">Clinical Pearl</div><p>Don't wait until they <em>need</em> the equipment to <em>discuss</em> the equipment. The fire is always moving. Stay one step ahead. That's what Lou's doctors didn't do. You will.</p></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- GBS -->
+<!-- ============================================================ -->
+<div class="condition-section" id="gbs">
+  <div class="section-number">Section 1 — Degenerative Diseases</div>
+  <div class="condition-title">GBS / AIDP</div>
+  <div class="condition-nickname">"The Ambush"</div>
+  <div class="condition-cast">Starring Markus Babbel · Dr. K as the physio on the sideline</div>
+
+  <div class="story-box">
+    <div class="label">The Story</div>
+    <p>2001. Markus Babbel just helped Liverpool win the UEFA Cup, the FA Cup, and the League Cup — a historic treble. He's at the peak of his career. Then a routine viral infection triggers an autoimmune ambush on his peripheral nerves. Within weeks, a Champions League defender can't walk. His legs stopped responding. Bilateral. Ascending. Fast. Dr. K is the physio on the sideline, watching the strongest athlete he knows go from sprinting to wheelchair in less than a month. "The roads are fine," Dr. K tells the medical staff. "The muscles are fine. The insulation got stripped off the wiring. If the wires underneath survived, he plays again."</p>
+    <p>Babbel did play again. Because the axons survived the ambush. The myelin grew back. That's the GBS story: survive the devastation, protect the infrastructure during the siege, and then rebuild — carefully, patiently, without overworking the recovering wiring.</p>
+  </div>
+
+  <div class="cheat-sheet">
+    <div class="cheat-sheet-label">Cheat Sheet</div>
+    <p>GBS is an autoimmune ambush on peripheral nerve myelin triggered by infection. Bilateral ascending weakness peaking in &lt;4 weeks, 2/3 unable to walk at worst. Pure LMN: hyporeflexia, flaccid weakness, sensory changes, autonomic chaos. If axons survive under stripped myelin → full recovery possible via remyelination. 20% remain severely disabled at 6 months, 5% die, 25% need ventilators. Survive the ambush (respiratory support, autonomic monitoring, contracture prevention), then rebuild (AAROM &lt;3/5, AROM &gt;3/5, progress to 70–90% HR max over 12 weeks). Opposite timeline from ALS: rapid devastation → gradual recovery.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Pathophysiology — Friendly Fire</h3>
+    <p><strong>AIDP (classic):</strong> Infection → T cell activation → cross blood-nerve barrier → macrophages strip myelin. Axons intact = full recovery. Axons damaged = incomplete.</p>
+    <h4>Variants</h4>
+    <ul>
+      <li><strong>AIDP/CIDP:</strong> Common in Europe/Americas. Demyelinating. CIDP = chronic.</li>
+      <li><strong>AMAN:</strong> Asia. Axonal motor neuropathy. Nodes of Ranvier targeted. Worse prognosis.</li>
+      <li><strong>AMSAN:</strong> Motor AND sensory axonal. Even worse.</li>
+      <li><strong>Miller Fisher:</strong> Ophthalmoplegia, ataxia, areflexia.</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <h3>What You'll See</h3>
+    <ul>
+      <li>Bilateral, often symmetrical ascending weakness</li>
+      <li>Hyporeflexia/areflexia (LMN)</li>
+      <li>Distal pain, numbness, paresthesias</li>
+      <li>CN/bulbar involvement possible</li>
+      <li>Progression as quick as 12 hours; 2/3 unable to walk at peak</li>
+      <li><strong>Autonomic dysfunction</strong> — brady/tachycardia, BP swings, arrhythmias, sweating, heat intolerance. Can kill acutely.</li>
+      <li>25% respiratory failure requiring ventilation</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <h3>Precautions & Interventions</h3>
+    <h4>Acute — Survive the Ambush</h4>
+    <ul>
+      <li>Functional strengthening priority: bed positioning, mobility, transfers</li>
+      <li>AAROM to muscles &lt;3/5; AROM + functional tasks to muscles &gt;3/5</li>
+      <li>Low-intensity aerobic: 40–60% HR max</li>
+      <li>Diaphragmatic breathing, incentive spirometry</li>
+      <li>Monitor vitals obsessively — ECG, BP, pulse ox</li>
+      <li>PRAFOs + PROM for contracture prevention</li>
+      <li>DVT/PE prevention, energy conservation, anxiety management</li>
+    </ul>
+    <h4>Recovery — Rebuild Like Babbel</h4>
+    <ul>
+      <li>Functional retraining: transfers, STS, stairs, gait, balance</li>
+      <li>Build to 3x/week, 30–60 min, progress to 70–90% max HR over 12 weeks</li>
+      <li>Strengthen via functional activities, progress as tolerated</li>
+      <li>Anticipate autonomic dysfunction throughout</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <h3>Prognosis</h3>
+    <p><strong>Negative:</strong> Severe involvement, rapid progression, ventilation &gt;4 weeks, older age, CMV (AIDP), C. jejuni (AMAN).</p>
+    <div class="exam-tip"><div class="label">Exam Tip</div><p>GBS Disability Scale: 0=healthy, 1=minor symptoms/can run, 2=walks 10m without help/can't run, 3=walks 10m with help, 4=bedridden/chairbound, 5=ventilation, 6=dead. Erasmus GBS Outcome Score: age + preceding diarrhea + disability score at 2 weeks.</p></div>
+  </div>
+
+  <div class="subsection">
+    <h3>Equipment — Likely Temporary</h3>
+    <p>PRAFOs, ventilator, incentive spirometry, RW, WC, home mods. <strong>Key difference from ALS: this equipment may be temporary.</strong> Plan for return, not just maintenance. Babbel gave his wheelchair back.</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ALS vs GBS -->
+<!-- ============================================================ -->
+<div class="condition-section" id="als-vs-gbs">
+  <div class="section-number">Comparison</div>
+  <div class="condition-title">ALS vs. GBS</div>
+  <div class="condition-nickname">The Brushfire vs. The Ambush</div>
+  <table class="comparison-table">
+    <tr><th></th><th>ALS — Lou Gehrig</th><th>GBS — Markus Babbel</th></tr>
+    <tr><td><strong>Neuron type</strong></td><td>UMN + LMN</td><td>LMN only</td></tr>
+    <tr><td><strong>Onset</strong></td><td>Insidious, focal</td><td>Acute, bilateral ascending</td></tr>
+    <tr><td><strong>Trajectory</strong></td><td>Progressive decline, no recovery</td><td>Rapid decline → plateau → recovery</td></tr>
+    <tr><td><strong>Exercise</strong></td><td>Moderate endurance/aerobic</td><td>Can grade up more; still avoid fatigue</td></tr>
+    <tr><td><strong>Equipment</strong></td><td>Purchase (permanent)</td><td>Rental (may be temporary)</td></tr>
+    <tr><td><strong>The ending</strong></td><td>Lou never played again</td><td>Babbel did</td></tr>
+    <tr><td><strong>Shared</strong></td><td colspan="2">Overfatigue precautions, respiratory monitoring, contracture prevention, energy conservation, stretching/flexibility/orthoses</td></tr>
+  </table>
+</div>
+
+<!-- ============================================================ -->
+<!-- DEMENTIA -->
+<!-- ============================================================ -->
+<div class="condition-section" id="dementia">
+  <div class="section-number">Section 2</div>
+  <div class="condition-title">Dementia & Delirium</div>
+  <div class="condition-nickname">"Robert Moses vs. The 2003 Blackout"</div>
+  <div class="condition-cast">Starring Robert Moses · The Northeast Power Grid · Dr. K as the city planner</div>
+
+  <div class="story-box">
+    <div class="label">The Story</div>
+    <p>Robert Moses spent decades quietly demolishing New York City neighborhoods to build highways. Slow. Deliberate. Permanent. By the time people realized the full scope, entire communities — the Bronx, East Tremont, Sunset Park — were gone forever. You can't un-bulldoze a neighborhood. That's dementia: chronic, progressive, irreversible structural destruction.</p>
+    <p>August 14, 2003: the Northeast blackout. 55 million people lost power. Manhattan went dark. It looked apocalyptic. And then Con Edison found the cascading grid failure, fixed it, and the lights came back on. The city was exactly where they left it. Nothing was demolished. The buildings didn't move. That's delirium: acute, dramatic, and <em>reversible</em> once you find and treat the cause.</p>
+    <p>Dr. K is the city planner standing between these two disasters, asking the exam question: "Is this Moses, or is this a blackout? Because if it's a blackout, we find the tripped breaker — the UTI, the new medication, the dehydration — and the lights come back on. If it's Moses, the demolition has already happened and we're working with what's left."</p>
+  </div>
+
+  <div class="cheat-sheet">
+    <div class="cheat-sheet-label">Cheat Sheet</div>
+    <p><strong>Dementia = Moses:</strong> Chronic, progressive, irreversible structural damage. Requires amnesia PLUS at least one of: aphasia, apraxia, agnosia, or executive function disturbance. <strong>Delirium = The Blackout:</strong> Acute onset (hours/days), brief duration (days/weeks), transient, resolves when precipitating factor is treated. Both can coexist — delirium is common in patients who already have dementia. Know the 10 warning signs. Know the DELIRIUMS mnemonic for delirium causes. Use the Positive Physical Approach for all dementia patients.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Dementia vs. Delirium</h3>
+    <table class="comparison-table">
+      <tr><th></th><th>Dementia (Moses)</th><th>Delirium (The Blackout)</th></tr>
+      <tr><td><strong>Onset</strong></td><td>Gradual (months/years)</td><td>Acute (hours/days)</td></tr>
+      <tr><td><strong>Duration</strong></td><td>Chronic, progressive</td><td>Brief (days/weeks)</td></tr>
+      <tr><td><strong>Reversible?</strong></td><td>No — the neighborhood is gone</td><td>Yes — find the tripped breaker</td></tr>
+      <tr><td><strong>Consciousness</strong></td><td>Usually preserved early</td><td>Altered</td></tr>
+    </table>
+  </div>
+
+  <div class="subsection">
+    <h3>Delirium Causes — "DELIRIUMS"</h3>
+    <p>Drugs (new meds, interactions, alcohol). Electrolyte disturbances (dehydration, hyponatremia). Lack of drugs (withdrawal, uncontrolled pain). Infection (UTI, pneumonia, sepsis). Reduced sensory input (ICU environment). Intracranial (infection, hemorrhage, stroke). Urinary/intestinal problems (retention, constipation). Metabolic causes (diabetes, post-op state).</p>
+  </div>
+
+  <div class="subsection">
+    <h3>The Positive Physical Approach</h3>
+    <p>Knock on door/table first. Wave and smile. Call by name. See if they come to you. Approach from front. Move slowly, stand tall. Offer handshake. Respect personal space. Transition to hand-under-hand. Get to their level. Deliver message.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Activity by Severity</h3>
+    <table class="comparison-table">
+      <tr><th>Mild-Moderate</th><th>Moderate</th><th>Severe</th></tr>
+      <tr><td>Standing dance, yoga, marching</td><td>Seated exercises to music, STS with supervision</td><td>PROM, observe for discomfort</td></tr>
+      <tr><td>Sports, walking groups</td><td>Seated sports, self-propel WC</td><td>Massage, push in WC</td></tr>
+      <tr><td>Kitchen activities</td><td>Seated food prep</td><td>Active-assisted eating</td></tr>
+      <tr><td colspan="3" style="text-align:center; color:var(--accent)"><strong>THERAPY DOG AT ALL LEVELS 🐕</strong></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ALZHEIMERS -->
+<!-- ============================================================ -->
+<div class="condition-section" id="alzheimers">
+  <div class="section-number">Section 2 — Dementia Types</div>
+  <div class="condition-title">Alzheimer's Disease</div>
+  <div class="condition-nickname">"The Titanic"</div>
+  <div class="condition-cast">Starring Pat Summitt as the captain</div>
+
+  <div class="story-box">
+    <div class="label">The Story</div>
+    <p>Pat Summitt won 1,098 games coaching Tennessee women's basketball. Eight national championships. A mind so sharp she could diagram a full-court press from memory at 3 AM. She was diagnosed with early-onset Alzheimer's at 59. She coached one more season after diagnosis. She still won.</p>
+    <p>The Titanic metaphor hits different when you know the captain. Pat Summitt's ship was unsinkable. But the plaques piled up between the compartments (amyloid-beta between neurons), the internal structure buckled (tau tangles inside neurons), and the cleanup crew (microglia) used jackhammers for a precision problem. She kept coaching — the band kept playing — even as entire decks went underwater. By the time anyone could see the full scope of the damage, 60% of the ship was already submerged.</p>
+    <p>The two hallmark findings on her autopsy, on everyone's autopsy with this disease: <strong>plaques and tangles</strong>. Water from two directions.</p>
+  </div>
+
+  <div class="cheat-sheet">
+    <div class="cheat-sheet-label">Cheat Sheet</div>
+    <p>Alzheimer's is the Titanic sinking from two directions. <strong>Inside the walls:</strong> tau protein (zip ties holding cable bundles) degrades, snaps, and fuses into gnarled lumps — neurofibrillary tangles. <strong>Between the walls:</strong> amyloid precursor protein gets cut in the wrong spot, producing sticky amyloid-beta shards that pile up as plaques. The cleanup crew (microglia) causes collateral damage. The real killers may be the soluble oligomers — smaller shards before they pile up — nicking connections between neurons. Most common dementia. Gradual onset, continuous decline. Gross cortical atrophy with significant space between gyri, greater atrophy of association areas and limbic system.</p>
+  </div>
+
+  <div class="metaphor-box">
+    <div class="label">The Full Zip Tie Metaphor</div>
+    <p><strong>Healthy:</strong> Neatly bundled cables held by zip ties (tau). <strong>Tangles:</strong> Zip ties degrade, cables splay, broken ties fuse into hard lumps inside the wall. <strong>Plaques:</strong> Building cladding (APP) cut in the wrong spot → sticky shards pile up between buildings, blocking walkways. <strong>Oligomers:</strong> The smaller shards <em>before</em> they pile up are actually more toxic — loose fragments nicking cables, causing short circuits. <strong>Neuroinflammation:</strong> Cleanup crew with jackhammers in tight spaces.</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- OTHER DEMENTIAS -->
+<!-- ============================================================ -->
+<div class="condition-section" id="other-dementias">
+  <div class="section-number">Section 2 — Dementia Types</div>
+  <div class="condition-title">Other Dementias</div>
+  <div class="condition-nickname">Vascular, Lewy Body & Frontotemporal</div>
+
+  <div class="subsection">
+    <h3>Vascular Dementia</h3>
+    <p><strong>Multi-infarct (extravascular):</strong> Affects 1+ of 3 cerebral arteries. <em>Stepwise</em> progression — each infarct drops function another notch.</p>
+    <p><strong>Intracranial:</strong> Long penetrating arteries → subcortical white matter (BG, thalamus, IC). Insidious onset. Procedural memory affected; language preserved.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Lewy Body Dementia</h3>
+    <p>Alpha-synuclein deposits (Lewy bodies) in thinking, memory, and motor control regions. Two forms:</p>
+    <p><strong>DLB:</strong> Dementia before/concurrent with Parkinsonism (within 1 year). Requires: dementia + attention/EF/visuospatial deficits + at least 2 of: cognition fluctuation, visual hallucinations, spontaneous Parkinsonism.</p>
+    <p><strong>PD Dementia:</strong> Starts 1+ year after established PD. Apathy, depression, visual hallucinations, delusions. Unlike Alzheimer's — limited frontal/hippocampal atrophy, declarative memory more preserved.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Frontotemporal Dementia</h3>
+    <p>Executive function and behavioral changes. Primary progressive aphasia. May be confused with psychiatric issues. May develop motor symptoms: corticobasal degeneration, PSP, Parkinsonism.</p>
+  </div>
+
+  <div class="exam-tip"><div class="label">Exam Tip</div><p><strong>Alzheimer's:</strong> gradual + continuous + plaques & tangles. <strong>Vascular:</strong> stepwise (multi-infarct) or insidious (intracranial). <strong>Lewy Body:</strong> fluctuating cognition + hallucinations + Parkinsonism. <strong>Frontotemporal:</strong> behavior/personality + language first.</p></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PARKINSONS -->
+<!-- ============================================================ -->
+<div class="condition-section" id="parkinsons">
+  <div class="section-number">Section 3 — Basal Ganglia Disorders</div>
+  <div class="condition-title">Parkinson's Disease</div>
+  <div class="condition-nickname">"The Power Plant"</div>
+  <div class="condition-cast">Starring Michael J. Fox · Ange Postecoglu's Tottenham · Dr. K as the grid operator</div>
+
+  <div class="story-box">
+    <div class="label">The Story</div>
+    <p>Michael J. Fox was Marty McFly — a character literally defined by speed, timing, and precision movement. The actor who made a DeLorean move through time was diagnosed with Parkinson's at 29. His first symptom? A twitching pinky finger on the set of <em>Doc Hollywood</em>. A substation glitch on the edge of the grid. Nobody connected it to the main power plant.</p>
+    <p>By the time the tremor became public, 60–80% of the dopaminergic neurons in his substantia nigra were already gone. The power plant had been losing workers quietly for years. The traffic control district — the basal ganglia — was starving for fuel. And the man who defined smooth, fast, effortless movement on screen became the most visible face of what happens when the signals that control movement don't get enough power.</p>
+    <p>Or think of it this way: <strong>Ange Postecoglu's Tottenham.</strong> The manager has a clear tactical vision. The system is brilliant. But the squad keeps getting thinner — injuries, departures, no reinforcements. Early in the season, depth covered it. By February, there aren't enough players to execute. The attacking patterns freeze up (bradykinesia). The defensive shape goes rigid. The buildup play that used to flow becomes hesitant and small. Everyone could see the warning signs in preseason, but nobody connected them to the January collapse.</p>
+    <p>Dr. K is the grid operator. He's watching the monitors, tracking the on/off medication cycles, timing treatment sessions to the peak delivery windows. "Eval them OFF. Treat them ON," he tells every student. "Know their medication cycle better than they do."</p>
+  </div>
+
+  <div class="cheat-sheet">
+    <div class="cheat-sheet-label">Cheat Sheet</div>
+    <p>The substantia nigra (power plant) loses dopaminergic neurons (workers) to alpha-synuclein/Lewy body accumulation. Dopamine output drops → basal ganglia traffic control fails. <strong>TRAPS:</strong> Tremor (4–7 Hz resting), Rigidity (lead pipe/cogwheel), Akinesia/bradykinesia, Postural instability, Shuffling gait. Direct pathway is inhibited → decreased movement initiation. Early warnings years before motor symptoms: loss of smell, constipation, REM sleep behavior disorder. L-dopa works for ~5–8 years before on-off phenomenon, dyskinesias, and wearing off. Eval OFF, treat ON. DBS for advanced cases. Exercise is neuroprotective — forced cycling, LSVT BIG, tango, Tai Chi, challenging balance training all have evidence. Hoehn & Yahr for staging. Mini-BESTest over Berg for PD. TUG-cognitive for fall prediction.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Basal Ganglia — The Traffic Control District</h3>
+    <p>Caudate, putamen, globus pallidus (internal/external), subthalamic nucleus, substantia nigra. <strong>Direct pathway:</strong> initiates voluntary movement. <strong>Indirect pathway:</strong> terminates movement. In PD: increased inhibition of thalamus → inhibition of motor cortex → decreased overall movement. <strong>The direct pathway is inhibited.</strong></p>
+  </div>
+
+  <div class="subsection">
+    <h3>Motor — TRAPS</h3>
+    <ul>
+      <li><strong>T</strong>remor — 4–7 Hz, resting</li>
+      <li><strong>R</strong>igidity — lead pipe (constant) or cogwheel (ratchety)</li>
+      <li><strong>A</strong>kinesia/bradykinesia</li>
+      <li><strong>P</strong>ostural instability</li>
+      <li><strong>S</strong>huffling gait — decreased stride length/speed, increased cadence, decreased arm swing/trunk rotation, festination, freezing</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <h3>Non-Motor (The Preseason Warning Signs)</h3>
+    <p><strong>Pre-motor:</strong> Loss of smell, constipation, REM sleep behavior disorder, mood disorders, orthostatic hypotension. <strong>Cognitive:</strong> Difficulty shifting attention, slowed processing, visuospatial problems, executive function deficits, difficulty with procedural learning and dual-task. <strong>Other:</strong> Bladder dysfunction, excessive saliva, integumentary changes, speech/swallowing difficulty.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Pharmacology</h3>
+    <p><strong>L-dopa/Sinemet:</strong> Levodopa + carbidopa. Effective ~5–8 years. On-off phenomenon: 1hr ramp up → 3hr peak → crash. Doesn't help balance.</p>
+    <p><strong>Others:</strong> Dopamine agonists (Mirapex, Requip), COMT inhibitors (Comtan), MAO-B inhibitors (Azilect), Amantadine, Anticholinergics. <strong>Duopa:</strong> Continuous jejunal infusion via PEG tube.</p>
+    <div class="clinical-pearl"><div class="label">Clinical Pearl</div><p><strong>Eval them OFF. Treat them ON.</strong> Know their medication cycle. Track when they switch. Your treatment effectiveness depends on timing. Dr. K will ask you this on the exam.</p></div>
+  </div>
+
+  <div class="subsection">
+    <h3>Surgery</h3>
+    <p><strong>DBS:</strong> Thalamic (refractory tremor), GP/STN (advanced PD with motor fluctuations/dyskinesias). Thalamotomy/pallidotomy (rare now). Stem cell/fetal tissue (experimental).</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Hoehn & Yahr</h3>
+    <div class="stage-grid">
+      <div class="stage-card"><div class="stage-label">Stage 1</div><p>Unilateral (1.5: + axial)</p></div>
+      <div class="stage-card"><div class="stage-label">Stage 2</div><p>Bilateral, independent, no postural instability (2.5: mild bilateral, recovery on pull test)</p></div>
+      <div class="stage-card"><div class="stage-label">Stage 3</div><p>Postural instability</p></div>
+      <div class="stage-card"><div class="stage-label">Stage 4</div><p>Assistance for ADLs/ambulation (can still stand/walk unassisted)</p></div>
+      <div class="stage-card"><div class="stage-label">Stage 5</div><p>Dependent, wheelchair-bound</p></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Outcome Measures</h3>
+    <ul>
+      <li><strong>MDS-UPDRS</strong> — gold standard</li>
+      <li><strong>Mini-BESTest</strong> — better than Berg for PD (avoids ceiling effect), better at predicting UPDRS motor scores</li>
+      <li><strong>TUG-Cognitive</strong> — more sensitive/specific for falls than regular or manual TUG</li>
+      <li><strong>FOGQ</strong> — item 3 more sensitive (85.9%) for FOG than UPDRS item 14 (44.1%)</li>
+      <li><strong>Ziegler test</strong> — reliable/valid for FOG; duration may proxy severity</li>
+      <li><strong>PDQ-39</strong> — self-report QOL</li>
+      <li><strong>Parkinson Activity Scale</strong> — chair transfers, gait akinesia, bed mobility</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <h3>Interventions</h3>
+    <p><strong>Exercise is neuroprotective.</strong> ≥2.5 hrs/week → smaller declines in HRQL and mobility at 2 years. Benefits greater in advanced PD.</p>
+    <ul>
+      <li><strong>Forced cycling:</strong> 30% faster than preferred → 35% UPDRS improvement</li>
+      <li><strong>Challenging balance:</strong> 90 min 2x/week × 3 months → 37% fall rate decline</li>
+      <li><strong>Dual-task training:</strong> Improves attentional switching, balance prioritization</li>
+      <li><strong>LSVT BIG:</strong> Large-amplitude whole-body movements. 1hr × 4x/week × 4 weeks.</li>
+      <li><strong>Sensory cueing:</strong> Decreased frequency on treadmill → increased step length. Increased frequency overground → increased speed.</li>
+      <li><strong>Dancing (tango, waltz/foxtrot), Tai Chi</strong></li>
+    </ul>
+    <p><strong>Principles:</strong> Variety of forces/speeds. Stress forceful/rapid demands (boxing). Multisensory cues. Mental rehearsal. Blocked practice (PD patients have intact learning under blocked, not random). Two sets of compensatory strategies — one for ON, one for OFF. Earlier stages: high intensity, variable, distributed. Later stages: repetition/drill, external cues, break down tasks, avoid multitasking.</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- HUNTINGTONS -->
+<!-- ============================================================ -->
+<div class="condition-section" id="huntingtons">
+  <div class="section-number">Section 3 — Basal Ganglia Disorders</div>
+  <div class="condition-title">Huntington's Disease</div>
+  <div class="condition-nickname">"The Broken Brake"</div>
+  <div class="condition-cast">Starring Woody Guthrie at the wheel</div>
+
+  <div class="story-box">
+    <div class="label">The Story</div>
+    <p>Woody Guthrie wrote "This Land Is Your Land." His hands moved across a guitar with purpose, precision, and poetry. He spent his last years in a hospital as Huntington's chorea took those same hands and made them move without his permission. The folk singer whose body wouldn't stop playing songs he didn't choose. If Parkinson's is a car that won't accelerate, Huntington's is an action figure stuck playing the guitar — the brakes have failed and the hands are strumming strings the guitar player never asked for.</p>
+  </div>
+
+  <div class="cheat-sheet">
+    <div class="cheat-sheet-label">Cheat Sheet</div>
+    <p>The <strong>indirect pathway</strong> (which normally terminates movement) is inhibited → decreased inhibition of movement → motor cortex gets too much excitation → involuntary excessive movement. Opposite of Parkinson's. Chorea, dystonia, impaired gait/posture/balance, difficulty with speech/swallowing. Cognitive: difficulty organizing/prioritizing, perseveration, difficulty word-finding. Genetic disease with known cause.</p>
+  </div>
+
+  <div class="exam-tip"><div class="label">Exam Tip — PD vs HD</div><p><strong>Parkinson's:</strong> Direct pathway inhibited → too little movement (bradykinesia, rigidity). A car that won't accelerate. <strong>Huntington's:</strong> Indirect pathway inhibited → too much movement (chorea, dystonia). An action figure stuck strumming a guitar — the hands won't stop playing songs the player never chose.</p></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- MS -->
+<!-- ============================================================ -->
+<div class="condition-section" id="ms">
+  <div class="section-number">Section 4</div>
+  <div class="condition-title">Multiple Sclerosis</div>
+  <div class="condition-nickname">"The Eras Tour"</div>
+  <div class="condition-cast">Starring Taylor Swift · Dr. K as the sound engineer</div>
+
+  <div class="story-box">
+    <div class="label">The Story</div>
+    <p>Every Taylor Swift era is different. <em>Fearless</em> hits the heart. <em>1989</em> hits the legs. <em>Reputation</em> hits the eyes. <em>Midnights</em> hits the cognition. You never know which era is next, you never know how long it'll last, and the key diagnostic question is the same one Swifties track obsessively: <strong>dissemination in time and space</strong> — different setlists, different cities, different dates. That's MS. Each relapse is a different era, attacking a different CNS location, at a different time.</p>
+    <p>And the pseudoexacerbation? That's Taylor's voice cracking at an outdoor show in 100°F heat. It <em>seems</em> like something's wrong. Fans panic. But it's not real damage — it's environmental. Cool her down, get her some water, and she's back to full power in under 24 hours. That's Uhthoff's phenomenon. Heat sensitivity. Not a true relapse. No new myelin damage.</p>
+    <p>Dr. K is the sound engineer. He can't stop the Eras from happening. But he can keep the venue cool (cooling strategies), monitor the equipment between shows (outcome measures), make sure the PA system is tuned for each era (DMTs started early), and know the difference between a broken speaker and a heat-cracked voice. "Is this a true relapse or a pseudo?" he asks every student. "Because one needs steroids and one needs air conditioning."</p>
+  </div>
+
+  <div class="cheat-sheet">
+    <div class="cheat-sheet-label">Cheat Sheet</div>
+    <p>MS is autoimmune sabotage of CNS myelin. Autoreactive T cells cross the BBB → attack myelin → unpredictable symptoms depending on which "era" (location) is hit. Diagnosis: dissemination in <strong>time AND space</strong> — damage in 2+ CNS locations, 30+ days apart. UMN disease. Most common type: RRMS (85%) — attacks with partial/full recovery, progresses to SPMS after ~15 years. 24 FDA-approved DMTs (injectable, oral, infused — start early). True relapse: new symptom ≥24 hours from actual myelin damage. Pseudoexacerbation: temporary worsening from heat/stress/illness, &lt;24 hours, no new damage. Exercise is safe and neuroprotective. Fatigue rule: if fatigued 2 hours after session, it was too much.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Pathophysiology</h3>
+    <p>Focal inflammatory demyelination with limited remyelination. Autoreactive T cells → cross BBB → inflammatory response → decreased NCV, spontaneous discharge, cross-talk → post-inflammatory gliosis → neurodegeneration → cell death. Etiology: genetic predisposition + environmental trigger (northern Europeans, viral exposure) → immune attack.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Types of MS</h3>
+    <div class="stage-grid">
+      <div class="stage-card"><div class="stage-label">RRMS — 85%</div><p>Attacks → partial/full recovery. Progresses to SPMS in ~15 years.</p></div>
+      <div class="stage-card"><div class="stage-label">PPMS — 10–15%</div><p>Increasing disability without distinct relapses.</p></div>
+      <div class="stage-card"><div class="stage-label">SPMS</div><p>Follows RRMS. Progressive worsening without new relapses.</p></div>
+      <div class="stage-card"><div class="stage-label">Not MS</div><p>CIS and RIS — may or may not progress.</p></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Relapse vs. Pseudoexacerbation</h3>
+    <table class="comparison-table">
+      <tr><th></th><th>True Relapse (Broken Speaker)</th><th>Pseudo (Voice Crack in Heat)</th></tr>
+      <tr><td><strong>What</strong></td><td>New symptom from actual myelin damage</td><td>Temporary worsening, no new damage</td></tr>
+      <tr><td><strong>Duration</strong></td><td>≥24 hours</td><td>&lt;24 hours</td></tr>
+      <tr><td><strong>Cause</strong></td><td>Immune attack</td><td>Heat, stress, illness, exercise</td></tr>
+      <tr><td><strong>Treatment</strong></td><td>May need steroids</td><td>Cooling, rest, stress reduction</td></tr>
+      <tr><td><strong>Rule</strong></td><td>Symptoms within 30 days = same relapse</td><td>Resolves when trigger removed</td></tr>
+    </table>
+  </div>
+
+  <div class="subsection">
+    <h3>Prognostic Factors</h3>
+    <table class="comparison-table">
+      <tr><th>Favorable</th><th>Unfavorable</th></tr>
+      <tr><td>Female, onset &lt;40</td><td>Male, onset &gt;40</td></tr>
+      <tr><td>Initial sensory symptoms only</td><td>Initial cerebellum/spinal cord/cognitive</td></tr>
+      <tr><td>One CNS system at onset</td><td>Incomplete remission</td></tr>
+      <tr><td>Full recovery between flare-ups</td><td>High attack frequency in first 5 years</td></tr>
+      <tr><td>Use of DMT, fewer MRI lesions</td><td>Smoker, greater symptoms at onset</td></tr>
+    </table>
+  </div>
+
+  <div class="subsection">
+    <h3>Pharmacology</h3>
+    <p><strong>DMTs (24 FDA-approved):</strong> Injectable ABCs (Avonex, Betaseron, Copaxone, Rebif). Oral (Aubagio, Gilenya, Mayzent, Tecfidera). Infused (Lemtrada, Novantrone, Ocrevus, Tysabri). Start early.</p>
+    <p><strong>Symptom meds (know for PT):</strong> Walking (Ampyra), fatigue (Amantadine), pain (Gabapentin), spasticity (Baclofen, Botox), dizziness (Meclizine).</p>
+  </div>
+
+  <div class="subsection">
+    <h3>MS-EDGE Highly Recommended Measures</h3>
+    <p>12-Item MS Walking Scale, 6MWT, 9-Hole Peg Test, Berg, Dizziness Handicap Inventory, MS Functional Composite, MSIS-29, MS QoL-54, T25FW, TUG Cognitive & Manual.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Interventions by Stage</h3>
+    <div class="stage-grid">
+      <div class="stage-card"><div class="stage-label">Early (RRMS)</div><p><strong>Exercise is safe and neuroprotective.</strong> Aerobic 3–4x/week moderate (20–30 min). Strength 2–3x/week, 1–3 sets × 8–15 reps, 60–80% 1RM. Daily stretching. Address dizziness (central vs peripheral). Foot drop management (situational orthotic when fatigued). Educate: exercise reduces lesion burden and brain atrophy.</p></div>
+      <div class="stage-card"><div class="stage-label">Mid (SPMS)</div><p>Cooling strategies for Uhthoff's (cooling devices, cool environment, hydration, pre-cooling). Gait: foot drag, genu recurvatum. Fall prevention: strengthening, balance training, dual-task, ADs, home safety. <strong>Fatigue rule: if fatigued 2 hours post-session, it was too much.</strong></p></div>
+      <div class="stage-card"><div class="stage-label">Advanced</div><p>FES, standing frames, complex rehab seating/wheeled mobility. Aquatics at 80–84°F. Caregiver training/HEP. Respiratory muscle training 3x/week × 30 min. Measure MIP/MEP at initial eval.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DOWN SYNDROME -->
+<!-- ============================================================ -->
+<div class="condition-section" id="down-syndrome">
+  <div class="section-number">Section 5</div>
+  <div class="condition-title">Down Syndrome</div>
+  <div class="condition-nickname">"The Kayak at Jordan Lake"</div>
+  <div class="condition-cast">Starring Ethan, Dan & Keri · Dr. K as the genetic recombination event</div>
+
+  <div class="story-box">
+    <div class="label">The Story — "The Kayak at Jordan Lake"</div>
+    <p>First year of PT school. Dr. K's class. Ethan mentions he wants to go kayaking at Jordan Lake. Keri — Dan's wife, also in the program — takes this as Ethan saying he has a kayak. She invites Ethan kayaking with her and Dan. They even talk to each other privately and realize Ethan never actually <em>said</em> he had a kayak, but they figure — he said yes to kayaking, so he must have one. Right?</p>
+    <p>Ethan shows up to Jordan Lake. No kayak. He had just hiked the John Muir Trail, sold his car, and moved from California. Why would he buy a kayak before a car?</p>
+    <p>One kayak. Two seats. Three people planning to kayak.</p>
+    <p>Dan carries the kayak from the car. Gives Ethan and Keri life jackets. Pushes them into the water. Then Dan leaves. <em>Goes to Taco Bell.</em> Ethan is now kayaking at Jordan Lake with a classmate's wife, wondering if Dan and Keri are swingers and this was all a setup. Dan and Keri are wondering if they pulled off the social recovery without Ethan realizing they expected him to bring his own kayak. <strong>They don't clear any of this up for three years — not until after graduation.</strong> They are not swingers. They just thought he had a kayak.</p>
+    <p><strong>That's Down Syndrome.</strong> Something shows up with an extra piece nobody planned for (trisomy 21 — an extra chromosome, like an extra person at the kayak trip). Everyone looks at the situation and goes: "Well, this isn't what we expected, but we're here now, so we're making it work." The equipment wasn't designed for this configuration — 1 kayak, 2 seats, 3 people / 46 chromosomes expected, 47 showed up — but with creativity, adaptation, and someone willing to go to Taco Bell and let the plan evolve, <em>everybody still gets on the water.</em></p>
+    <p>The foundation is a little loose (hypotonia — like a kayak that sits lower and wobbles more). There's one joint that needs checking before every trip (atlantoaxial instability — don't force the rudder into end range). The journey takes a different line than the other boats, and it takes a little longer to get there. But it gets there. And with the right crew — a good PT who shows up early, reinforces the right structures, adapts the plan, and makes it fun — the trip is just as good.</p>
+    <p>Dr. K is the one who put Ethan and Keri in the same class. He's the genetic recombination event that started this whole thing. He had no idea what he was setting in motion.</p>
+  </div>
+
+  <div class="cheat-sheet">
+    <div class="cheat-sheet-label">Cheat Sheet</div>
+    <p>Trisomy 21 — extra copy of chromosome 21. Type 1 Nondisjunction (95%), Type 2 Translocation (3–4%), Type 3 Mosaicism (1–2%). ~1/700 births. Multisystem involvement: hypotonia, cardiac defects (40%), ligamentous laxity, delayed myelination, cognitive impairment, AAI (10–30%, symptomatic 1–2%). Motor milestones delayed ~50%: walk at 24 mo vs 12 mo. Screen AAI at age 2–3 (&gt;4.5mm = annual monitoring). Avoid forced end-range neck positions and joint approximation. PT role: early motor facilitation, antigravity strengthening, treadmill training (walk sooner), balance exercises, musculoskeletal management (feet, spine, neck), parent education, lifetime fitness. Exercise improves balance. It must be fun.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Phenotypic Features — Quick Systems Review</h3>
+    <p><strong>Craniofacial:</strong> Epicanthal folds, upward slanting palpebral fissures, flat facial profile. <strong>Vision/Hearing:</strong> Myopia (70%), strabismus (45%), conductive hearing loss (80%). <strong>Cardiac:</strong> ASD/VSD (40%), PDA, Tetralogy of Fallot. <strong>GI:</strong> Umbilical hernia (&gt;90%), Hirschsprung's. <strong>Neuro:</strong> Microbrachycephaly, small cerebellum, delayed myelination, hypotonia, early-onset Alzheimer's. <strong>MSK:</strong> Short stature, ligamentous laxity, shallow acetabulum, wide toe gap, simian crease. <strong>Immunologic:</strong> Increased leukemia, thyroid dysfunction.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Atlantoaxial Instability</h3>
+    <p>10–30% of children with DS. Atlas slides forward on axis over dens → subluxation risk → spinal cord impingement. <strong>Signs:</strong> Neck pain, gait disturbance, increased DTRs, sphincter control changes, torticollis, limited neck ROM, paralysis. <strong>Screen</strong> ages 2–3. Positive (&gt;4.5mm) → annual/semiannual monitoring. Symptomatic → posterior cervical fusion.</p>
+    <div class="clinical-pearl"><div class="label">Clinical Pearl</div><p>Avoid exaggerated/forced neck flexion, extension, rotation. Avoid joint approximation. Active head movement during normal activities is fine. Don't let them do headstands.</p></div>
+  </div>
+
+  <div class="subsection">
+    <h3>Motor Milestones</h3>
+    <table class="comparison-table">
+      <tr><th>Milestone</th><th>DS</th><th>Typical</th></tr>
+      <tr><td>Roll</td><td>6 mo</td><td>4 mo</td></tr>
+      <tr><td>Sit</td><td>9 mo</td><td>6 mo</td></tr>
+      <tr><td>Crawl</td><td>11 mo</td><td>8 mo</td></tr>
+      <tr><td>Walk</td><td>24 mo</td><td>12 mo</td></tr>
+      <tr><td>Run</td><td>30 mo</td><td>~18 mo</td></tr>
+      <tr><td>Skip</td><td>Maybe never</td><td>~5 yrs</td></tr>
+    </table>
+    <p><strong>Assessment tools:</strong> AIMS (birth–18m), Bayley (birth–42m), PDMS-2 (birth–7y), PEDI (6m–7.5y), BOT-2 (4+), GMFM.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Interventions</h3>
+    <p><strong>Antigravity strengthening:</strong> Prone positioning/weight shifting, overhead reaching, trunk extension, extremity loading, dynamic standing, quadruped on ball, early cruising.</p>
+    <p><strong>Treadmill training:</strong> Babies walked sooner. Core stability + TM training improved balance in 4–6 year olds.</p>
+    <p><strong>Exercise evidence:</strong> Balance exercises 2–3x/week, 6–24 weeks improved static and dynamic balance. <strong>Must be fun.</strong></p>
+    <p><strong>Devices:</strong> Adaptive seating, Hip Helpers, SMOs for pes planus, adaptive tricycle/bicycle.</p>
+    <p><strong>Key fact:</strong> 6/8 studies show kids with DS don't meet PA guidelines. Intensity declines with age. Exercise promotion is essential.</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DMD -->
+<!-- ============================================================ -->
+<div class="condition-section" id="dmd">
+  <div class="section-number">Section 6</div>
+  <div class="condition-title">Duchenne Muscular Dystrophy</div>
+  <div class="condition-nickname">"The Sandcastle"</div>
+  <div class="condition-cast">Starring Ethan & Dan on Wrightsville Beach · Dr. K watching from his beach chair</div>
+
+  <div class="story-box">
+    <div class="label">The Story</div>
+    <p>Ethan and Dan are on Wrightsville Beach, building the most elaborate sandcastle anyone has ever seen. Towers, bridges, a moat, the works. But somebody forgot to mix in the binding agent — the dystrophin. Without it, every wave that hits (every muscle contraction) erodes the base a little more. The sand tries to fill the gaps with shells and seaweed (connective tissue and fat — that's the pseudohypertrophy you see in the calves), but it's not real mortar.</p>
+    <p>The bottom floors (legs) crumble first. The towers (arms) hold longer. Dr. K is in a beach chair with binoculars, calling out instructions: "Build a seawall on the south side! — that's your stretching program, 4–6 days a week. Night braces on the ankles! But for the love of God, do NOT put day braces on while they're still walking — you'll block their compensatory strategies and they'll fall faster."</p>
+    <p>Ethan looks at the receding tide line. "What about reinforcing the base? Can we add more sand?"</p>
+    <p>"Submaximal," Dr. K says. "Pool. Cycling. Fun stuff. But if you see orange water running off the base? That's muscle protein. The tide took too much. Back off immediately."</p>
+    <p>Dan stares at the castle. He knows the tide is coming. They all do. The question isn't whether the castle falls — it's how long they can keep it standing, how functional they can keep it while it stands, and how much dignity they can preserve in the process. These are kids. That weight is real.</p>
+  </div>
+
+  <div class="cheat-sheet">
+    <div class="cheat-sheet-label">Cheat Sheet</div>
+    <p>Absence of dystrophin → progressive muscle degeneration → fibers replaced by connective/adipose tissue. X-linked recessive, ~1/3,500 males. Noticed ~age 3, gait difficulty by 6, Gower's sign by 8, wheelchair by early teens, total dependence mid-to-late teens. Weakness: proximal > distal, LEs first (hip extensors/abductors/quads), UEs lag 2–3 years. Scoliosis in 90%. Exercise: submaximal aerobic YES (pool, cycling, recreation). High-resistance/eccentric = NO. Stretching 4–6 days/week. Night AFOs YES. Day AFOs for ambulation NO (blocks compensatory strategies). Watch for dark-orange urine (muscle protein breakdown). Medical: glucocorticoids (slow decline but side effects), exon skipping (emerging), respiratory management (most critical post-ambulation). North Star Ambulatory Assessment for monitoring.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>The Duchenne Timeline</h3>
+    <div class="stage-grid">
+      <div class="stage-card"><div class="stage-label">Stage 1: Presymptomatic</div><p>Minor symptoms.</p></div>
+      <div class="stage-card"><div class="stage-label">Stage 2: Early Ambulatory (~3–6)</div><p>Getting up difficulties, stairs, can't keep up. "Duchenne jog."</p></div>
+      <div class="stage-card"><div class="stage-label">Stage 3: Late Ambulatory (~8–12)</div><p>Gower's sign. Hyperlordosis. Lateral trunk sway, wide BOS, toe walking, hands-in-pockets gait.</p></div>
+      <div class="stage-card"><div class="stage-label">Stage 4: Early Non-Ambulatory</div><p>Power WC. Scoliosis (90%). BiPAP at night.</p></div>
+      <div class="stage-card"><div class="stage-label">Stage 5: Late Non-Ambulatory</div><p>Total ADL dependence. 24-hour ventilation. High mortality.</p></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Orthoses — The Exam Will Test This</h3>
+    <p><strong>Night AFOs:</strong> YES — elongation and contracture prevention.</p>
+    <p><strong>Day AFOs for ambulation:</strong> NO — limit compensatory movements, add weight, make Gower's nearly impossible.</p>
+    <p><strong>KAFOs to prolong ambulation:</strong> Controversial. Timely use may prolong walking. Heavy.</p>
+    <div class="clinical-pearl"><div class="label">Clinical Pearl</div><p>DMD boys are the kings of substitutions during MMT. Hand-held dynamometry is more accurate for tracking. And if you see dark-orange urine after a session — that's muscle protein being secreted. Not rhabdo kidney failure. Just the tide taking too much.</p></div>
+  </div>
+
+  <div class="subsection">
+    <h3>Medical Management</h3>
+    <p><strong>Glucocorticoids:</strong> Slower decline, reduced scoliosis, stabilized pulmonary function. Side effects: weight gain, growth suppression, osteoporosis.</p>
+    <p><strong>Exon skipping:</strong> Tricks cells into producing partially functional dystrophin. On the cusp of a cure — not there yet.</p>
+    <p><strong>Respiratory:</strong> Most critical post-ambulation loss. Secretion clearance, nocturnal ventilation, cough assist, eventual full-time support.</p>
+    <p><strong>Orthopedic:</strong> Spinal fusion for scoliosis. PT after any surgery is essential — avoid prolonged immobilization.</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SMA -->
+<!-- ============================================================ -->
+<div class="condition-section" id="sma">
+  <div class="section-number">Section 6 — Other Dystrophies</div>
+  <div class="condition-title">SMA & Other Dystrophies</div>
+  <div class="condition-nickname">"The Factory Recall"</div>
+  <div class="condition-cast">Dr. K as the quality inspector</div>
+
+  <div class="story-box">
+    <div class="label">The Story</div>
+    <p>Dr. K is the factory quality inspector. He gets a call: "The SMN1 protein — the part every motor neuron needs to survive — was missing from the production run." Type I: the defect was caught immediately, the whole fleet is affected, most won't make it past 2 years. Type III: the recall came late, most cars are already on the road and running fine. New gene therapy treatments are like a factory patch — the earlier you install it, the more of the fleet you save. That's why NC now screens newborns for SMA. Dr. K approved.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>SMA</h3>
+    <p>2nd most common neuromuscular disease in childhood. Autosomal recessive. Homozygous deletion of SMN1 → motor neuron death. Symmetrical weakness (proximal > distal, LEs > UEs), intact sensation, decreased/absent reflexes.</p>
+    <table class="comparison-table">
+      <tr><th>Type</th><th>Onset</th><th>Function</th><th>Prognosis</th></tr>
+      <tr><td><strong>I</strong> (Werdnig-Hoffman)</td><td>0–3 mo</td><td>Most severe & common</td><td>~2 years</td></tr>
+      <tr><td><strong>II</strong></td><td>6–18 mo</td><td>Can sit, may stand with support</td><td>Depends on management</td></tr>
+      <tr><td><strong>III</strong> (Kugelberg-Welander)</td><td>&gt;18 mo</td><td>Can walk, may lose over time</td><td>Normal lifespan</td></tr>
+    </table>
+    <p><strong>Updated classification:</strong> Non-sitter / Sitter / Ambulant (function-based, because treatments now exist).</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Other Dystrophies — Quick Hits</h3>
+    <p><strong>Facioscapulohumeral:</strong> AD. Face + scapula + humerus. Winging scapulae. Normal lifespan.</p>
+    <p><strong>Limb-Girdle:</strong> Like FSH without face. Proximal. AR. Shortened lifespan.</p>
+    <p><strong>Myotonic:</strong> Can't relax after contraction. AD. Early cataracts, cardiac defects, distal weakness.</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SENSORY PROCESSING -->
+<!-- ============================================================ -->
+<div class="condition-section" id="sensory">
+  <div class="section-number">Section 7</div>
+  <div class="condition-title">Sensory Processing</div>
+  <div class="condition-nickname">"The DJ Booth"</div>
+  <div class="condition-cast">Dr. K as the sound engineer</div>
+
+  <div class="story-box">
+    <div class="label">The Story</div>
+    <p>Someone messed with the mixer in the DJ booth. Some channels are cranked to 11 — every sound, every texture, every flicker of light hits like a freight train. Other channels are barely registering — the kid could be standing in a thunderstorm and not notice. Dr. K is the sound engineer. He walks into the booth, looks at the levels, and says: "Before I touch anything, I need to figure out two things: which knobs are wrong, and is this kid trying to fix them or just sitting with it?" That's Dunn's model. Threshold × behavioral response. Four quadrants. Every intervention follows from getting the diagnosis right.</p>
+  </div>
+
+  <div class="cheat-sheet">
+    <div class="cheat-sheet-label">Cheat Sheet</div>
+    <p>Dunn's 4-quadrant model: <strong>High threshold + passive = Low Registration</strong> (misses everything). <strong>High threshold + active = Sensory Seeking</strong> (crashes into everything). <strong>Low threshold + passive = Sensory Sensitive</strong> (notices everything, doesn't act). <strong>Low threshold + active = Sensory Avoiding</strong> (runs from everything). Identify the quadrant → add input, remove input, or alter focus to keep the child in their optimal engagement band. Assessment: Child Sensory Profile 2.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Dunn's 4 Quadrants</h3>
+    <table class="comparison-table">
+      <tr><th></th><th>Passive</th><th>Active</th></tr>
+      <tr><td><strong>High Threshold</strong></td><td><strong>Low Registration:</strong> Flat, lethargic, misses names, doesn't smell burning dinner</td><td><strong>Sensory Seeking:</strong> Never stops moving, death-grip pencil, rough with peers, toe-walking</td></tr>
+      <tr><td><strong>Low Threshold</strong></td><td><strong>Sensory Sensitive:</strong> Can't concentrate because of the fan, distracted by everything, doesn't act</td><td><strong>Sensory Avoiding:</strong> Withdraws, rigid routines, picky eating, hates nail cutting and messy food</td></tr>
+    </table>
+  </div>
+
+  <div class="subsection">
+    <h3>Key Concepts</h3>
+    <p><strong>Sensory modulation:</strong> Regulate/grade responses appropriately. <strong>Praxis:</strong> Plan, organize, execute skilled movements. <strong>Dyspraxia:</strong> Can't plan/execute — clumsy, choppy, can't grade force, only does tasks one way.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Intervention Tools</h3>
+    <p><strong>Vision:</strong> Natural lighting, minimize clutter. <strong>Auditory:</strong> Music/white noise, headphones, fewer words. <strong>Tactile:</strong> Fidgets. <strong>Proprioceptive:</strong> Weighted blankets/vests, heavy work. <strong>Vestibular:</strong> Swings, rocking chair, movement games. <strong>Environmental:</strong> Desk relocation, wiggle cushion, quiet space for overwhelming moments.</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DCD -->
+<!-- ============================================================ -->
+<div class="condition-section" id="dcd">
+  <div class="section-number">Section 8</div>
+  <div class="condition-title">Developmental Coordination Disorder</div>
+  <div class="condition-nickname">"The Autocorrect"</div>
+  <div class="condition-cast">Every student's phone, betraying them in clinic notes</div>
+
+  <div class="story-box">
+    <div class="label">The Story</div>
+    <p>You know when you type "patient demonstrated" and autocorrect changes it to "patient demon started"? The intent was right. The execution was garbled. And now it's in your note and your CI is looking at you funny. That's DCD. The brain sends "run smoothly" and what arrives at the muscles is "rnu smothly." The kid knows it's wrong — that's the worst part. They can see their peers moving fluidly and they can't figure out where the error is happening. So they stop trying. They avoid PE. They skip recess. They sit out. Low self-esteem as early as age 6. Your job: help them edit the rough draft into something they're proud of, one specific skill at a time, with enough success (50%) to keep them coming back.</p>
+  </div>
+
+  <div class="cheat-sheet">
+    <div class="cheat-sheet-label">Cheat Sheet</div>
+    <p>Neurodevelopmental motor planning/execution disorder. 5–6% of school-age children, boys ~2:1. DSM-5: motor performance below expected (A) + interferes with ADLs/academics (B) + early onset (C) + not explained by another condition (D). If ADHD + speech + language difficulties all present → 50% chance DCD is there too. Enormous emotional toll — low self-esteem by age 6. CPG exam: history → participation measures (COPM, GAS) → movement analysis → questionnaires (DCDQ, MABC) → standardized motor tests (MABC-2, BOT-2, TGMD-2) → impairment assessment. Intervention: task-oriented, functional, meaningful, 50% success rate. Practice specific skills 2–5x/week for ≥9 weeks (includes sports/activities, not just PT).</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Red Flags — NOT DCD</h3>
+    <p>Recent head injury, deterioration of learned skills, increased/fluctuating tone, neurologic disorder, MSK abnormality, cognitive impairment → refer to pediatrician.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Intervention Principles</h3>
+    <p>Task-oriented and functional. Break activities into parts. 50% success rate for motivation. Encourage coordination activities. Limit injury risk. Allow leadership/modeling roles. Practice 2–5x/week for ≥9 weeks — includes supplemental sports like soccer, Taekwondo, etc.</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- AAC -->
+<!-- ============================================================ -->
+<div class="condition-section" id="aac">
+  <div class="section-number">Section 9</div>
+  <div class="condition-title">AAC & Assistive Technology</div>
+  <div class="condition-nickname">Giving Everyone a Voice</div>
+
+  <div class="cheat-sheet">
+    <div class="cheat-sheet-label">Cheat Sheet</div>
+    <p>AT = any device/equipment/system that helps a person work around challenges. AAC = augmentative (supplements speech) or alternative (replaces speech). Every patient has a communication bill of rights: to interact, request, refuse, and express. If they can't independently participate across daily environments → refer. Range: low-tech (story boxes, visual schedules, adapted books) to high-tech (iPad apps, eye gaze frames, infrared sensors). Robust AAC: core words + fringe words + chat words + keyboard + individualization + room to grow. Aided Language Stimulation: model by highlighting symbols while communicating verbally.</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CNS INFECTIONS -->
+<!-- ============================================================ -->
+<div class="condition-section" id="cns-infections">
+  <div class="section-number">Section 10</div>
+  <div class="condition-title">CNS Infections</div>
+  <div class="condition-nickname">"Home Alone, But Kevin Lost"</div>
+  <div class="condition-cast">Dr. K as Kevin's dad, arriving too late</div>
+
+  <div class="story-box">
+    <div class="label">The Story</div>
+    <p>The pathogens got past the blood-brain barrier. They're inside. They're trashing the place. Brain abscess is the burglars setting up camp in one room (pus-filled pocket). Meningitis is them flooding the hallways (CSF infection). Encephalitis is them smashing the walls (brain tissue inflammation). The swelling from the chaos (increased ICP) is what really does the damage — headache, vomiting, lethargy. Dr. K is Kevin's dad — he arrives after the damage is done, surveys the wreckage, and starts the cleanup: ROM, positioning, skin care in the acute phase, then functional retraining that looks a lot like post-CVA or post-TBI rehab.</p>
+  </div>
+
+  <div class="cheat-sheet">
+    <div class="cheat-sheet-label">Cheat Sheet</div>
+    <p>Three types: <strong>Brain abscess</strong> (pus pocket — antibiotics ± surgery), <strong>meningitis</strong> (CSF/meningeal infection — bacterial = severe/25% mortality, viral = more common/less severe), <strong>encephalitis</strong> (brain tissue inflammation, usually viral). All share increased ICP: headache, vomiting, lethargy. Meningitis adds nuchal rigidity + Kernig's (knee extension pain with hips flexed 90°) + Brudzinski's (involuntary hip/knee flexion with neck flexion). Acute PT: ROM, positioning, skin care. Subacute/rehab: functional training like CVA/TBI. Long-term: sensorineural hearing loss (10% of meningitis, CN VIII), other CN deficits, sensorimotor/cognitive deficits. Either hyper- or hypotonia may be seen.</p>
+  </div>
+
+  <div class="exam-tip"><div class="label">Exam Tip</div><p><strong>Kernig's:</strong> Pain/resistance to knee extension with hips flexed 90°. <strong>Brudzinski's:</strong> Involuntary hip/knee flexion when neck is flexed. Viral meningitis = more common. Bacterial = more severe (25% mortality). PTs don't check for papilledema — medical exam. Hearing loss in 10% (CN VIII).</p></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CNS TUMORS -->
+<!-- ============================================================ -->
+<div class="condition-section" id="cns-tumors">
+  <div class="section-number">Section 11</div>
+  <div class="condition-title">CNS Tumors</div>
+  <div class="condition-nickname">"The Roadblock"</div>
+  <div class="condition-cast">Dr. K as the military strategist</div>
+
+  <div class="story-box">
+    <div class="label">The Story</div>
+    <p>Dr. K draws a map on the whiteboard. "A tumor doesn't have to destroy every building in the city. It just has to sit at the right intersection and cut off supply lines." Primary tumors are homegrown insurgents. Metastatic tumors are invaders from foreign territory — lungs are the #1 source, frontal lobe is where they set up camp. He draws an X on the pituitary gland: "If the roadblock is here, the patient loses their peripheral vision on both sides — bitemporal hemianopsia. That'll be on your exam." Then he circles four zones on the map: Preventive, Restorative, Supportive, Palliative. "That's Dietz. That's your military strategy for every tumor patient. Know which phase you're in."</p>
+  </div>
+
+  <div class="cheat-sheet">
+    <div class="cheat-sheet-label">Cheat Sheet</div>
+    <p>Primary (from CNS) vs metastatic (from elsewhere — lungs #1, frontal lobe most common site). Children: brainstem/cerebellum. Adults: supratentorial. Symptoms: increased ICP (headache worse in AM, vomiting, lethargy, papilledema) + focal disturbances (hemiparesis, visual deficits, CN deficits, seizures 25–50%). Major types: astrocytoma/GBM (worst — 50% 1-yr survival), oligodendroglioma (17-yr median), medulloblastoma (kids, cerebellar, malignant), meningioma (benign, curable), pituitary adenoma (bitemporal hemianopsia), schwannoma (CN VIII → facial paralysis + hearing loss). Dietz: Preventive → Restorative → Supportive → Palliative. Treatment side effects: nausea, immune suppression, steroid myopathy, osteoporosis.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Dietz Classification</h3>
+    <div class="stage-grid">
+      <div class="stage-card"><div class="stage-label">Preventive</div><p>No significant impairments. Educate early. Prevent/minimize loss.</p></div>
+      <div class="stage-card"><div class="stage-label">Restorative</div><p>Expected to return to premorbid function. Maximize ability. Strengthen, gait train.</p></div>
+      <div class="stage-card"><div class="stage-label">Supportive</div><p>Slowly progressive. Functional training, equipment, early discharge.</p></div>
+      <div class="stage-card"><div class="stage-label">Palliative</div><p>Terminal. Comfort, independence, emotional support.</p></div>
+    </div>
+  </div>
+
+  <div class="exam-tip"><div class="label">Exam Tip</div><p>Pituitary adenoma → bitemporal hemianopsia. Extradural spinal tumor → pain first. Kids: brainstem/cerebellum. Adults: supratentorial. Morning headaches (ICP ↑ when supine). Brain tumors = 2nd most common pediatric cancer after leukemia. PTs don't check for papilledema. Supportive phase = functional training + equipment + early discharge.</p></div>
+</div>
+
+<!-- FOOTER -->
+<div style="padding:4rem 0 2rem; text-align:center; border-top:1px solid var(--border); margin-top:3rem;">
+  <p style="font-family:var(--font-display); font-size:1.4rem; color:var(--accent); margin-bottom:0.5rem;">Go learn some neuro. Go treat some humans.</p>
+  <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem;">The PT Student's Field Guide to Neuro Degenerative Diseases — Built for Dan. Free for everyone.</p>
+  <p style="font-size:0.78rem; color:var(--text-dim);">Created from UNC DPT course materials (John Meng 🐐) by a physical therapist and Claude AI.<br>Featuring Lou Gehrig, Michael J. Fox, Pat Summitt, Taylor Swift, Woody Guthrie, Robert Moses, Markus Babbel, Ethan, Dan, and Dr. K in every role.<br><br>Share freely. Teach boldly. Treat with compassion.</p>
+  <p style="font-size:0.68rem; color:var(--text-dim); margin-top:1.5rem; max-width:540px; margin-left:auto; margin-right:auto; line-height:1.6;">This guide is an independent student-created resource inspired by coursework at UNC's Doctor of Physical Therapy program. It is not affiliated with, endorsed by, or representative of UNC or its faculty. Clinical content reflects the broader field of physical therapy and publicly available medical knowledge.</p>
+</div>
+
+</div>
+
+<script>
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
